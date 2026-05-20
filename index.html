@@ -1,0 +1,120 @@
+
+<div dir="rtl" style="padding: 2rem 1rem; max-width: 900px; margin: 0 auto; direction: rtl; text-align: right;">
+<h2 class="sr-only">השוואת מחירי מודלי AI לשנת 2026 — Claude, ChatGPT ו-Gemini</h2>
+
+<div style="text-align: center; margin-bottom: 1.5rem;">
+  <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0;">מחירי 2026 · השוואה מלאה בין תוכניות</p>
+  <p style="font-size: 22px; font-weight: 500; margin: 4px 0 0; color: var(--color-text-primary);">Claude מול ChatGPT מול Gemini</p>
+  <a href="https://github.com" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; color: var(--color-text-secondary); text-decoration: none; border: 0.5px solid var(--color-border-tertiary); padding: 5px 12px; border-radius: var(--border-radius-md); background: var(--color-background-secondary);">
+    <i class="ti ti-brand-github" style="font-size: 15px;" aria-hidden="true"></i> צפה בקוד ב-GitHub
+  </a>
+</div>
+
+<div id="selector-he" style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 1.75rem;"></div>
+<div id="cards-he" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;"></div>
+
+<p style="text-align: center; font-size: 12px; color: var(--color-text-secondary); margin-top: 1.5rem;">המחירים משוערים · יש לאמת באתרים הרשמיים לפני רכישה</p>
+</div>
+
+<style>
+.plan-btn-he { padding: 7px 16px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); background: transparent; color: var(--color-text-secondary); font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; }
+.plan-btn-he.active { border: 1.5px solid var(--color-border-primary); background: var(--color-background-secondary); color: var(--color-text-primary); font-weight: 500; }
+.ai-card-he { background: var(--color-background-primary); border-radius: var(--border-radius-lg); padding: 1.25rem; position: relative; transition: transform 0.18s ease; cursor: default; direction: rtl; text-align: right; }
+.ai-card-he:hover { transform: translateY(-3px); }
+</style>
+
+<script>
+const plansHe = [
+  { id: "free", label: "חינמי", icon: "ti-sparkles" },
+  { id: "pro", label: "פרו / אישי", icon: "ti-crown" },
+  { id: "max", label: "מקסימום", icon: "ti-rocket" },
+  { id: "team", label: "צוות / עסקי", icon: "ti-building" },
+];
+
+const modelsHe = [
+  {
+    id: "claude", name: "Claude", maker: "Anthropic", icon: "ti-message-chatbot",
+    accent: "#BA7517", accentLight: "#FAEEDA", accentMid: "#EF9F27", accentDark: "#854F0B", accentBorder: "#FAC775",
+    badge: "הפופולרי ביותר", featured: true,
+    plans: {
+      free: { price: "חינם", sub: "גישה בסיסית · מגבלות שימוש", features: ["מודל Claude סטנדרטי", "הודעות יומיות מוגבלות", "ממשק צ'אט בסיסי"] },
+      pro: { price: "$20", sub: "לחודש", features: ["גישה עדיפות · Opus ו-Sonnet", "פי 5 שימוש יותר מחינמי", "ניתוח מתקדם ויצירת קוד", "העלאת קבצים ותמונות"] },
+      max: { price: "$100–$200", sub: "לחודש", features: ["מגבלות שימוש מקסימליות", "חלון הקשר הגדול ביותר", "מחקר מעמיק וקידוד ארוך", "גישה עדיפות ל-API"] },
+      team: { price: "$25", sub: "למשתמש/חודש", features: ["שיתוף פעולה בסביבת עבודה", "אוטומציה לפיתוח", "בקרת מנהל ו-SSO", "תמיכה עדיפות"] },
+    }
+  },
+  {
+    id: "chatgpt", name: "ChatGPT", maker: "OpenAI", icon: "ti-robot",
+    accent: "#0F6E56", accentLight: "#E1F5EE", accentMid: "#1D9E75", accentDark: "#085041", accentBorder: "#9FE1CB",
+    badge: null, featured: false,
+    plans: {
+      free: { price: "חינם", sub: "גישה בסיסית · מגבלות סטנדרטיות", features: ["מודל GPT-4o mini", "גישה מוגבלת ל-GPT-4o", "גלישה סטנדרטית באינטרנט"] },
+      pro: { price: "$20", sub: "לחודש", features: ["גישה עדיפות ל-GPT-4o", "יצירת תמונות עם DALL·E", "GPTs מותאמים אישית", "ניתוח נתונים מתקדם"] },
+      max: { price: "$100–$200", sub: "לחודש", features: ["שימוש מחשוב מקסימלי", "עדיפות למודל הטוב ביותר", "ניתוח נתונים כבד", "GPTs ללא הגבלה"] },
+      team: { price: "$20–$25", sub: "למשתמש/חודש", features: ["ניהול ידע ארגוני", "בקרת פרטיות ונתונים", "לוח ניהול צוות", "סביבת עבודה משותפת"] },
+    }
+  },
+  {
+    id: "gemini", name: "Gemini", maker: "Google", icon: "ti-diamond",
+    accent: "#185FA5", accentLight: "#E6F1FB", accentMid: "#378ADD", accentDark: "#0C447C", accentBorder: "#B5D4F4",
+    badge: null, featured: false,
+    plans: {
+      free: { price: "חינם", sub: "גישה בסיסית · מודלים סטנדרטיים", features: ["גישה ל-Gemini 1.5 Flash", "שילוב עם חיפוש Google", "תכונות Workspace בסיסיות"] },
+      pro: { price: "$20", sub: "לחודש · Google One", features: ["Gemini Advanced (Ultra 1.0)", "אחסון Google One 2TB", "שילוב AI ב-Workspace", "גישה עדיפות למודל"] },
+      max: { price: "$100", sub: "לחודש", features: ["יכולות AI Ultra", "מצב סוכן עצמאי", "חלון הקשר מורחב", "מערכת Google המלאה"] },
+      team: { price: "מחיר מותאם", sub: "לפי ארגון", features: ["שילוב עמוק ב-Workspace", "AI ב-Gmail ו-Docs", "אבטחת Enterprise", "תמיכה ייעודית"] },
+    }
+  },
+];
+
+let activeHe = "pro";
+
+function renderSelectorHe() {
+  const el = document.getElementById("selector-he");
+  el.innerHTML = plansHe.map(p => `
+    <button class="plan-btn-he ${p.id === activeHe ? 'active' : ''}" onclick="setActiveHe('${p.id}')">
+      <i class="ti ${p.icon}" style="font-size:14px" aria-hidden="true"></i>${p.label}
+    </button>
+  `).join("");
+}
+
+function renderCardsHe() {
+  const el = document.getElementById("cards-he");
+  el.innerHTML = modelsHe.map(m => {
+    const plan = m.plans[activeHe];
+    const badge = m.badge ? `<div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:${m.accentLight};color:${m.accentDark};font-size:11px;font-weight:500;padding:3px 12px;border-radius:var(--border-radius-md);border:0.5px solid ${m.accentBorder};white-space:nowrap;">${m.badge}</div>` : "";
+    const border = m.featured ? `2px solid ${m.accentBorder}` : "0.5px solid var(--color-border-tertiary)";
+    const features = plan.features.map((f, i) => `
+      <li style="display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:${i < plan.features.length - 1 ? '0.5px solid var(--color-border-tertiary)' : 'none'};font-size:13px;color:var(--color-text-primary);line-height:1.4;flex-direction:row-reverse;">
+        <i class="ti ti-check" style="font-size:14px;color:${m.accentMid};margin-top:1px;flex-shrink:0" aria-hidden="true"></i>${f}
+      </li>`).join("");
+    return `
+      <div class="ai-card-he" style="border:${border};">
+        ${badge}
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-direction:row-reverse;">
+          <div style="width:38px;height:38px;border-radius:var(--border-radius-md);background:${m.accentLight};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="ti ${m.icon}" style="font-size:20px;color:${m.accent}" aria-hidden="true"></i>
+          </div>
+          <div style="text-align:right;">
+            <p style="margin:0;font-weight:500;font-size:16px;color:var(--color-text-primary);">${m.name}</p>
+            <p style="margin:0;font-size:12px;color:var(--color-text-secondary);">${m.maker}</p>
+          </div>
+        </div>
+        <div style="background:${m.accentLight};border-radius:var(--border-radius-md);padding:12px 14px;margin-bottom:14px;border-right:3px solid ${m.accentMid};text-align:right;">
+          <p style="margin:0;font-size:22px;font-weight:500;color:${m.accentDark};line-height:1;">${plan.price}</p>
+          <p style="margin:4px 0 0;font-size:12px;color:${m.accent};">${plan.sub}</p>
+        </div>
+        <ul style="list-style:none;margin:0;padding:0;">${features}</ul>
+      </div>`;
+  }).join("");
+}
+
+window.setActiveHe = function(id) {
+  activeHe = id;
+  renderSelectorHe();
+  renderCardsHe();
+};
+
+renderSelectorHe();
+renderCardsHe();
+</script>
